@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حب و مطر</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: radial-gradient(circle, #ffdde1, #ee9ca7);
+      font-family: 'Arial', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* خلفية اسم منة */
+    .watermark {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      z-index: -2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      color: rgba(255,255,255,0.2);
+      font-size: 50px;
+      transform: rotate(-20deg);
+      pointer-events: none;
+    }
+
+    .watermark span {
+      margin: 40px;
+      font-weight: bold;
+      white-space: nowrap;
+      animation: glow 4s infinite ease-in-out;
+    }
+
+    @keyframes glow {
+      0%, 100% { opacity: 0.2; text-shadow: none; }
+      50% { opacity: 1; text-shadow: 0 0 15px rgba(255,255,255,0.8); }
+    }
+
+    button {
+      padding: 15px 40px;
+      font-size: 20px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(45deg, #ff4b2b, #ff416c);
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 0 20px rgba(255, 65, 108, 0.8), 0 0 40px rgba(255, 75, 43, 0.6);
+      transition: transform 0.2s ease-in-out;
+      animation: pulse 2s infinite;
+      z-index: 10;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      animation: shake 0.5s;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 65, 108, 0.8), 0 0 40px rgba(255, 75, 43, 0.6);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(255, 65, 108, 1), 0 0 80px rgba(255, 75, 43, 1);
+      }
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    .fall {
+      position: absolute;
+      top: -50px;
+      font-size: 30px;
+      user-select: none;
+      animation: fall linear forwards;
+      z-index: 5;
+    }
+
+    .swing {
+      display: inline-block;
+      animation: swing 2s infinite ease-in-out;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    @keyframes swing {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(20px); }
+      100% { transform: translateX(-20px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- خلفية كلمة منة -->
+  <div class="watermark" id="watermark"></div>
+
+  <button onclick="startLove()">💋 اضغط للحب 💋</button>
+
+  <!-- مشغل الصوت -->
+  <audio id="loveSong" src="بحبك.mp3" loop></audio>
+
+  <script>
+    // توليد كلمة منة في الخلفية
+    const watermark = document.getElementById("watermark");
+    for (let i = 0; i < 200; i++) {
+      const span = document.createElement("span");
+      span.textContent = "منة";
+      watermark.appendChild(span);
+    }
+
+    let raining = false;
+    function startLove() {
+      // تشغيل الأغنية
+      const audio = document.getElementById("loveSong");
+      audio.play();
+
+      // المطر
+      if (!raining) {
+        raining = true;
+        setInterval(createFalling, 200); // كل 0.2 ثانية عنصر جديد
+      }
+    }
+
+    function createFalling() {
+      const element = document.createElement("div");
+      const swing = document.createElement("div");
+      swing.classList.add("swing");
+
+      const items = ["💋","💋","💋","💋","💋","😘","❤️","بحبك","💖"];
+      swing.innerText = items[Math.floor(Math.random() * items.length)];
+
+      element.classList.add("fall");
+      element.style.left = Math.random() * window.innerWidth + "px";
+      element.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+      element.appendChild(swing);
+      document.body.appendChild(element);
+
+      setTimeout(() => {
+        element.remove();
+      }, 6000);
+    }
+  </script>
+</body>
+</html>
